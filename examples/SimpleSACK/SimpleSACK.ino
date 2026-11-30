@@ -9,7 +9,7 @@
 #include "SACK.h"
 
 // GPIO para transmissao do ACK/NACK
-constexpr uint8_t PIN_SR1 = 12;
+constexpr uint8_t PIN_SR1 = 25;
 
 constexpr uint8_t PIN_LED = 2;    // LED interno do ESP32 DevKit
 
@@ -25,10 +25,11 @@ void setup()
     pinMode(PIN_LED, OUTPUT);
     digitalWrite(PIN_LED, HIGH);  // LED aceso = ESP32 bootou e está contando os 4s
 
-    Serial.println("[SACK] Inicialeizado. Aguardando 4 segundos para enviar ACK...");
+    Serial.println("[SACK] Inicializado. Aguardando 4 segundos para enviar ACK...");
     delay(4000);
 
-    sender.sendACK();
+    //sender.sendACK();
+    sender.sendNACK();
     Serial.println("[SACK] Envio concluido.");
 
     // Pisca 3x rápido no LED confirmando fim do envio
