@@ -24,8 +24,8 @@ public:
     SACK(uint8_t txPin,                         //GPIO conectada ao bit de controle (SR1)
          uint8_t ackPulses   = LORA_ACK,        //num de pulsos para representar ACK (padrão: LORA_ACK)
          uint8_t nackPulses  = LORA_NACK,       //num de pulsos para representar NACK (padrão: LORA_NACK)
-         uint16_t pulseHighMs = 20,             //tempo em nível HIGH por pulso em ms
-         uint16_t pulseLowMs  = 20);            //tempo em nível LOW entre pulsos em ms
+         uint16_t pulseHighMs = 150,             //tempo em nível HIGH por pulso em ms
+         uint16_t pulseLowMs  = 150);            //tempo em nível LOW entre pulsos em ms
 
     // sem destrutor (sempre deve mandar nack, ack, etc em tempo de execucacao. posso criar dps)
 
