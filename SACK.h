@@ -20,6 +20,12 @@ class SACK
 {
 public:
 
+    enum class State : uint8_t {
+        IDLE,
+        PULSE_HIGH,
+        PULSE_LOW
+    };
+
     // Construtor da classe
     SACK(uint8_t txPin,                         //GPIO conectada ao bit de controle (SR1)
          uint8_t ackPulses   = LORA_ACK,        //num de pulsos para representar ACK (padrão: LORA_ACK)
@@ -29,12 +35,18 @@ public:
 
     // sem destrutor (sempre deve mandar nack, ack, etc em tempo de execucacao. posso criar dps)
 
-    // configura  a GPIO em estado de repouso (LOW -> mantém Bit1 em HIGH)
+    // configura  a GPIO em estado de repouso
     void begin();
+    void update();
 
     // Envia a sequência de pulsos correspondente a LORA_ACK ou LORA_NACK
     void sendACK();
     void sendNACK();
+    bool sendPulses(uint8_t count);
+    void abort();
+
+    bool isBusy() const;
+    State getState() const;
 
     // Envia uma quantidade arbitrária de pulsos
     void sendPulses(uint8_t count);
@@ -50,4 +62,8 @@ private:
     uint8_t  _nackPulses;       // pulsos NACK
     uint16_t _pulseHighMs;      // tempo em high (ms)
     uint16_t _pulseLowMs;       // tempo em low (ms)
+
+    State         _state           = State::IDLE;
+    uint8_t       _remainingPulses = 0;
+    unsigned long _lastStepMs      = 0;
 };
